@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typing Club</title>
+    <meta name="description" content="Interactive typing trainer with lessons, keyboard visualizer, progress tracking, and more." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">⌨️</span>
+        <h1>Typing Club</h1>
+      </div>
+      <div class="header-actions">
+        <label class="toggle">
+          <input type="checkbox" id="themeToggle" />
+          <span>Dark mode</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="soundToggle" checked />
+          <span>Sound</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="Lessons list">
+        <div class="card">
+          <h2>Lessons</h2>
+          <ul id="lessonsList" class="lessons"></ul>
+        </div>
+
+        <div class="card progress-card">
+          <h2>Progress</h2>
+          <canvas id="progressChart" width="340" height="160" aria-label="Progress chart"></canvas>
+          <div class="progress-legend">
+            <span class="legend-item wpm">WPM</span>
+            <span class="legend-item acc">Accuracy</span>
+          </div>
+          <button id="resetProgressBtn" class="btn subtle">Reset Progress</button>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <div class="card practice">
+          <div class="practice-header">
+            <h2 id="lessonTitle">Welcome</h2>
+            <div class="stats" aria-live="polite">
+              <div class="stat"><span class="label">WPM</span><span id="wpmValue">0</span></div>
+              <div class="stat"><span class="label">Accuracy</span><span id="accuracyValue">100%</span></div>
+              <div class="stat"><span class="label">Time</span><span id="timeValue">00:00</span></div>
+              <div class="stat"><span class="label">Streak</span><span id="streakValue">0</span></div>
+            </div>
+          </div>
+
+          <div class="practice-body">
+            <div class="target" aria-live="polite" aria-label="Target text">
+              <p id="targetText"></p>
+            </div>
+            <textarea id="hiddenInput" aria-label="Typing input" rows="1"></textarea>
+            <div class="hints">
+              <span id="nextKeyHint">Press any key to start</span>
+              <button id="restartBtn" class="btn">Restart Lesson</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card two-col">
+          <div>
+            <h3>Advice</h3>
+            <p id="adviceBox" class="advice">Focus on accuracy first. Speed will follow.</p>
+          </div>
+          <div>
+            <h3>Keep Going!</h3>
+            <p id="encourageBox" class="encourage">You got this! Every keystroke counts.</p>
+          </div>
+        </div>
+
+        <div class="card keyboard-card">
+          <h2>Keyboard</h2>
+          <div id="keyboard" class="keyboard" aria-label="On-screen keyboard"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Built for practice and fun • Typing Club</span>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
